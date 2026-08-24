@@ -288,6 +288,8 @@ async function loadArtistData() {
       renderManagerInfo();
       renderFoldersBar();
       renderFilteredPhotos();
+      renderPlatformLinks();
+      renderLogos();
       if (document.getElementById('publicCalGridContainer')) loadPublicArtistCalendar();
     }
   } catch (error) {
