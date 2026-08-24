@@ -517,14 +517,22 @@ function renderPlatformLinks() {
   });
 
   if (count === 0) {
-    grid.innerHTML = `
-      <div style="grid-column: 1 / -1; text-align: center; padding: 32px 16px; background: rgba(24, 24, 27, 0.4); border: 1px dashed var(--border-subtle); border-radius: var(--radius-lg);">
-        <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 12px;">Henüz eklenmiş dijital platform bağlantısı bulunmuyor.</p>
-        <button type="button" class="btn btn-spotify btn-small" onclick="if(typeof openEditSocialsModal==='function') openEditSocialsModal()">
-          <i data-lucide="plus"></i> + Bağlantı Ekle / Düzenle
-        </button>
-      </div>
-    `;
+    if (state.isPublicView) {
+      grid.innerHTML = `
+        <div style="grid-column: 1 / -1; text-align: center; padding: 24px 16px; background: rgba(24, 24, 27, 0.4); border: 1px dashed var(--border-subtle); border-radius: var(--radius-lg);">
+          <p style="color: var(--text-muted); font-size: 13px; margin: 0;">Menajer bu sanatçı için henüz dijital platform bağlantısı eklemedi.</p>
+        </div>
+      `;
+    } else {
+      grid.innerHTML = `
+        <div style="grid-column: 1 / -1; text-align: center; padding: 32px 16px; background: rgba(24, 24, 27, 0.4); border: 1px dashed var(--border-subtle); border-radius: var(--radius-lg);">
+          <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 12px;">Henüz eklenmiş dijital platform bağlantısı bulunmuyor.</p>
+          <button type="button" class="btn btn-spotify btn-small" onclick="if(typeof openEditSocialsModal==='function') openEditSocialsModal()">
+            <i data-lucide="plus"></i> + Bağlantı Ekle / Düzenle
+          </button>
+        </div>
+      `;
+    }
   } else {
     grid.innerHTML = html;
   }
