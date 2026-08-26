@@ -33,9 +33,9 @@ const i18nTranslations = {
     nav_edit_contact: "Menajer İletişim",
 
     // Hero Section (Landing)
-    hero_tag: "Temsilciler & Ajanslar İçin Kalıcı Medya Sunucusu",
+    hero_tag: "Sanatçı Dijital Kartviziti, Medya Deposu & Program Takibi Altyapısı",
     hero_title_html: "Kalıcı Bir Medya & Presskit Adresi<br><span class=\"single-line-hero\"><span class=\"highlight-green\">Günü Geçen Linklerde</span> Kaybolmayan Görseller</span>",
-    hero_subtitle: "Temsil ettiğiniz tüm isimlerin 300 DPI afiş, headshot ve medya portföyleri artık geçici indirme bağlantılarında değil, kalıcı ve prestijli tek bir adreste.",
+    hero_subtitle: "Sanatçılar, oyuncular ve ajanslar için profesyonel dijital kartvizit, 300 DPI afiş/medya deposu, şifreli lansman klasörleri ve canlı konser/program takibi altyapısı.",
     hero_cta_login: "Ajans & Kullanıcı Girişi",
     hero_cta_whatsapp: "E-Posta İle Teklif Al",
 
@@ -98,8 +98,8 @@ const i18nTranslations = {
     security_desc: "Abonelik ödemeleriniz iyzico ve 256-bit SSL güvenlik sertifikası güvencesiyle 3D Secure onaylı olarak gerçekleştirilmektedir.",
 
     // Footer Section
-    footer_desc: "PressKitLive — Sanatçılar ve menajerler için DijitalGru™ tarafından geliştirilmiş 300 DPI medya depo ve presskit altyapısı.",
-    footer_presskit_desc: "Sanatçılar, oyuncular ve ajanslar için 300 DPI medya deposu, şifreli klasör ve dijital presskit altyapısı.",
+    footer_desc: "PressKitLive — Sanatçılar ve ajanslar için dijital kartvizit, 300 DPI medya deposu ve canlı program takibi altyapısı. DijitalGru™ yazılım teknolojisi.",
+    footer_presskit_desc: "Sanatçılar, oyuncular ve ajanslar için dijital kartvizit, 300 DPI medya deposu, şifreli klasör ve canlı program takibi altyapısı.",
     footer_official_links: "RESMİ BAĞLANTILAR",
     footer_contact_support: "İLETİŞİM & DESTEK",
     footer_rights: "© 2026 PressKitLive. Tüm Hakları Saklıdır.",
@@ -257,9 +257,9 @@ const i18nTranslations = {
     nav_edit_contact: "Contact Manager",
 
     // Hero Section (Landing)
-    hero_tag: "Permanent Media Server for Managers & Agencies",
+    hero_tag: "Artist Digital Business Card, Media Storage & Schedule Tracking Platform",
     hero_title_html: "A Permanent Home for Your Media Kit<br><span class=\"single-line-hero\"><span class=\"highlight-green\">No Expiring Links,</span> Always Available</span>",
-    hero_subtitle: "300 DPI posters, headshots, and media portfolios for all your represented talents are no longer lost in expiring download links — preserved forever in one prestigious portal.",
+    hero_subtitle: "Professional digital business card, 300 DPI media storage, encrypted folders, and live event schedule infrastructure for artists, actors, and agencies.",
     hero_cta_login: "Agency & User Login",
     hero_cta_whatsapp: "Get Quote via Email",
 
@@ -322,8 +322,8 @@ const i18nTranslations = {
     security_desc: "Subscription payments are processed with 3D Secure 256-bit SSL encryption via iyzico.",
 
     // Footer Section
-    footer_desc: "PressKitLive — 300 DPI media repository and presskit infrastructure developed by DijitalGru™ for artists and managers.",
-    footer_presskit_desc: "300 DPI media storage, encrypted folders, and digital presskit infrastructure for artists, actors, and agencies.",
+    footer_desc: "PressKitLive — Digital business card, 300 DPI media storage, and schedule tracking infrastructure for artists and managers. Software by DijitalGru™.",
+    footer_presskit_desc: "Digital business card, 300 DPI media storage, encrypted folders, and live schedule infrastructure for artists, actors, and agencies.",
     footer_official_links: "OFFICIAL LINKS",
     footer_contact_support: "CONTACT & SUPPORT",
     footer_rights: "© 2026 PressKitLive. All Rights Reserved.",
