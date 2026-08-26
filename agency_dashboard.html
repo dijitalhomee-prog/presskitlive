@@ -348,39 +348,49 @@
     
     <!-- DASHBOARD NAVBAR HEADER -->
     <header class="agency-topbar">
-      <a href="landing.html" class="agency-brand" style="text-decoration:none;">
-        <i data-lucide="disc" style="color: var(--primary);"></i>
-        <span>PressKit<span style="color: var(--primary);">Live</span></span>
-      </a>
-
-      <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-        <button class="btn btn-outline btn-small" id="btnOpenContactInfoModal" title="Yetkili & İletişim Bilgilerini Düzenle">
-          <i data-lucide="user-check"></i> <span data-i18n="nav_contact_info">Yetkili Bilgileri</span>
-        </button>
-        <button class="btn btn-outline btn-small" id="btnOpenChangePassModal" title="Şifre Değiştir">
-          <i data-lucide="key-round"></i> <span data-i18n="nav_change_pass">Şifre Değiştir</span>
-        </button>
-        <a href="mailto:info@presskitlive.com?subject=PressKitLive%20Abonelik%20%26%20Destek%20Talebi&body=Merhaba%20Destek%20Ekibi%2C%20hesab%C4%B1m%20hakk%C4%B1nda%20deste%C4%9Fe%20ihtiyac%C4%B1m%20var." class="btn btn-outline btn-small" style="text-decoration:none;" title="Destek E-Postası Gönder">
-          <i data-lucide="mail"></i> <span data-i18n="nav_email_support">Destek E-Postası</span>
+      <!-- LEFT BRAND & LANG GROUP -->
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <a href="landing.html" class="agency-brand" style="text-decoration:none;">
+          <i data-lucide="disc" style="color: var(--primary);"></i>
+          <span>PressKit<span style="color: var(--primary);">Live</span></span>
         </a>
-        <a href="https://dijitalgru.com/" target="_blank" class="dijitalgru-top-pill" id="headerManagerPill">
-          <img src="/assets/images/dijitalgru_logo.png" alt="DijitalGru">
-          <span id="headerManagerName" data-i18n="dash_title">Ajans & Yönetici Paneli</span>
-        </a>
-
-        <!-- TR / EN LANGUAGE SWITCHER PILL -->
-        <a href="https://wa.me/905376274415?text=Merhaba%2C%20PressKitLive%20VIP%20Medya%20Asistan%C4%B1%20deste%C4%9Fi%20almak%20istiyorum." target="_blank" class="btn btn-whatsapp btn-small" style="font-size:12px; font-weight:800; padding:6px 14px; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
-          <i data-lucide="message-square" style="width:14px; height:14px;"></i> <span data-i18n="btn_vip_assistant">VIP Asistanıma Görsel Gönder</span>
-        </a>
-
-        <div class="lang-switcher-pill">
+        <div class="lang-switcher-pill" style="margin-left: 4px;">
           <button type="button" class="lang-toggle-btn active" data-lang="tr" onclick="setLanguage('tr')">TR</button>
           <button type="button" class="lang-toggle-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
         </div>
+      </div>
 
-        <button class="btn btn-ghost btn-small" onclick="logoutHandler()" title="Çıkış Yap">
-          <i data-lucide="log-out"></i>
-        </button>
+      <!-- RIGHT ACTIONS & USER ACCOUNT BAR -->
+      <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end;">
+        <a href="https://wa.me/905376274415?text=Merhaba%2C%20PressKitLive%20VIP%20Medya%20Asistan%C4%B1%20deste%C4%9Fi%20almak%20istiyorum." target="_blank" class="btn btn-whatsapp btn-small" style="font-size:12px; font-weight:800; padding:8px 16px; text-decoration:none; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">
+          <i data-lucide="message-square" style="width:14px; height:14px;"></i> <span data-i18n="btn_vip_assistant">VIP Asistanıma Görsel Gönder</span>
+        </a>
+
+        <!-- ACCOUNT CONTROL BAR -->
+        <div style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 4px 8px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+          <a href="https://dijitalgru.com/" target="_blank" class="dijitalgru-top-pill" id="headerManagerPill" style="margin-right: 4px;">
+            <img src="/assets/images/dijitalgru_logo.png" alt="DijitalGru">
+            <span id="headerManagerName" data-i18n="dash_title">Ajans & Yönetici Paneli</span>
+          </a>
+
+          <div style="width: 1px; height: 20px; background: var(--border-subtle); margin: 0 4px;"></div>
+
+          <button class="btn btn-outline btn-small" id="btnOpenContactInfoModal" title="Yetkili & İletişim Bilgilerini Düzenle" style="padding: 6px 12px;">
+            <i data-lucide="user-check"></i> <span data-i18n="nav_contact_info">Yetkili Bilgileri</span>
+          </button>
+          <button class="btn btn-outline btn-small" id="btnOpenChangePassModal" title="Şifre Değiştir" style="padding: 6px 12px;">
+            <i data-lucide="key-round"></i> <span data-i18n="nav_change_pass">Şifre Değiştir</span>
+          </button>
+          <a href="mailto:info@presskitlive.com?subject=PressKitLive%20Abonelik%20%26%20Destek%20Talebi&body=Merhaba%20Destek%20Ekibi%2C%20hesab%C4%B1m%20hakk%C4%B1nda%20deste%C4%9Fe%20ihtiyac%C4%B1m%20var." class="btn btn-outline btn-small" style="text-decoration:none; padding: 6px 12px;" title="Destek E-Postası Gönder">
+            <i data-lucide="mail"></i> <span data-i18n="nav_email_support">Destek E-Postası</span>
+          </a>
+
+          <div style="width: 1px; height: 20px; background: var(--border-subtle); margin: 0 4px;"></div>
+
+          <button class="btn btn-small" onclick="logoutHandler()" title="Hesaptan Çıkış Yap" style="background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); font-weight: 700; padding: 6px 14px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
+            <i data-lucide="log-out" style="width:14px; height:14px;"></i> <span data-i18n="nav_logout">Hesaptan Çıkış Yap</span>
+          </button>
+        </div>
       </div>
     </header>
 
