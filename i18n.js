@@ -19,7 +19,7 @@ const i18nTranslations = {
     nav_contact_info: "Yetkili Bilgileri",
     nav_change_pass: "Şifre Değiştir",
     nav_email_support: "Destek E-Postası",
-    nav_logout: "Hesaptan Çıkış Yap",
+    nav_logout: "Çıkış Yap",
     nav_sidebar_menu: "PRESSKIT MENÜSÜ",
     nav_overview: "Genel Bakış",
     nav_photos_folders: "Klasörler & Görseller",
@@ -160,6 +160,7 @@ const i18nTranslations = {
 
     // VIP Human Media Assistant
     btn_vip_assistant: "VIP Asistanıma WhatsApp'tan Görsel Gönder",
+    btn_vip_assistant_short: "VIP Asistan (WhatsApp)",
     btn_landing_assistant_cta: "Üye Olun & Asistan Desteğini Kullanın",
     vip_assistant_badge: "VIP CANLI ASİSTAN HİZMETİ",
     vip_assistant_title: "7/24 Canlı Medya Asistanı",
@@ -386,6 +387,7 @@ const i18nTranslations = {
 
     // VIP Human Media Assistant
     btn_vip_assistant: "Send Media to VIP Assistant via WhatsApp",
+    btn_vip_assistant_short: "VIP Assistant (WhatsApp)",
     btn_landing_assistant_cta: "Sign Up & Access Assistant Support",
     vip_assistant_title: "24/7 Live Media Assistant",
     vip_assistant_desc: "Keep your profile up-to-date at all times with live media specialists you can reach directly on WhatsApp, instead of automated AI bots.",
