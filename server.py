@@ -29,6 +29,9 @@ from http import cookies
 # Import SQLite Database Layer
 import db
 
+# Meta Pixel / Conversions API
+import meta_capi
+
 # Import iyzico Payment & Subscription Module
 try:
     from iyzico_payment import (
@@ -263,6 +266,21 @@ class PressKitHandler(http.server.SimpleHTTPRequestHandler):
                 except Exception as e:
                     print(f"Error serving image {local_image_path}: {e}")
 
+        # Meta Pixel + çerez onayı betiği: META_PIXEL_ID env'inden doldurulur
+        if path == "/meta.js":
+            try:
+                with open(os.path.join(DIRECTORY, "meta.js"), "r", encoding="utf-8") as f:
+                    js = f.read().replace("__META_PIXEL_ID__", meta_capi.get_pixel_id())
+                body = js.encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "application/javascript; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+            except Exception:
+                self.send_error_json(404, "meta.js bulunamadı.")
+            return
+
         # Protected Page Guards (Section A.5)
         protected_pages = ["/agency_dashboard.html", "/index.html"]
         admin_only_pages = ["/admin.html"]
@@ -443,6 +461,21 @@ class PressKitHandler(http.server.SimpleHTTPRequestHandler):
                 return
 
             manager = db.create_manager(email, password, name, agency_name, phone, account_type=account_type, is_trial=is_trial)
+
+            # Meta CAPI: CompleteRegistration + StartTrial (event_id = yeni kullanıcı id'si; yalnızca onaylıysa)
+            if is_trial:
+                try:
+                    meta_capi.send_trial_signup(
+                        manager,
+                        bool(req_body.get("metaConsent")),
+                        str(req_body.get("fbp", ""))[:200] or None,
+                        str(req_body.get("fbc", ""))[:200] or None,
+                        str(req_body.get("sourceUrl", ""))[:500] or None,
+                        self,
+                        phone=phone,
+                    )
+                except Exception as e:
+                    print(f"[meta-capi] signup olayı atlandı: {e}")
             token = db.create_session(manager["id"])
 
             # Send Welcome Email (Phase 4 Section C.1)
@@ -569,6 +602,22 @@ class PressKitHandler(http.server.SimpleHTTPRequestHandler):
 
             res = create_iyzico_checkout_form(plan_id, user_email, user_phone, user_name, tckn)
 
+            # Meta: callback'te Purchase için tarayıcı bağlamını sakla (T.C. kimlik no SAKLANMAZ/GÖNDERİLMEZ)
+            try:
+                if res.get("status") == "success" and res.get("token"):
+                    meta_capi.save_checkout_ctx(
+                        res["token"],
+                        bool(req_body.get("metaConsent")),
+                        user_email, user_phone,
+                        str(req_body.get("fbp", ""))[:200] or None,
+                        str(req_body.get("fbc", ""))[:200] or None,
+                        meta_capi.request_ip(self),
+                        self.headers.get("User-Agent"),
+                        str(req_body.get("sourceUrl", ""))[:500] or None,
+                    )
+            except Exception as e:
+                print(f"[meta-capi] checkout bağlamı kaydedilemedi: {e}")
+
             if mgr and res.get("status") == "success":
                 sub_ref = res.get("token", f"sub-ref-{mgr['id']}")
                 db.set_manager_subscription(mgr["id"], subscription_ref=sub_ref, status="pending")
@@ -613,6 +662,20 @@ class PressKitHandler(http.server.SimpleHTTPRequestHandler):
             params = urllib.parse.parse_qs(post_data)
             token = params.get('token', [''])[0]
             verify_res = verify_iyzico_callback(token)
+
+            # Meta Purchase: yalnızca sunucuda doğrulanmış iyzico ödemesi, paymentId başına bir kez
+            purchase = None
+            try:
+                purchase = meta_capi.handle_purchase(verify_res, token, PLANS, self)
+            except Exception as e:
+                print(f"[meta-capi] purchase olayı atlandı: {e}")
+            pixel_snippet = ""
+            if purchase:
+                pixel_snippet = (
+                    "<script src=\"/meta.js\"></script><script>if(window.PKLMeta){PKLMeta.track('Purchase',"
+                    + json.dumps({"value": purchase["value"], "currency": purchase["currency"], "content_name": purchase["contentName"]})
+                    + "," + json.dumps(purchase["eventId"]) + ");}</script>"
+                )
             
             mgr = self.get_current_manager()
             if mgr:
@@ -626,6 +689,7 @@ class PressKitHandler(http.server.SimpleHTTPRequestHandler):
               <meta charset="UTF-8">
               <title>Ödeme Başarılı — PressKitLive</title>
               <link rel="stylesheet" href="/style.css">
+              {pixel_snippet}
             </head>
             <body style="background:#0a0a0a; color:#fff; display:flex; align-items:center; justify-content:center; min-height:100vh; font-family:sans-serif;">
               <div style="background:#18181b; border:1px solid rgba(29,185,84,0.4); padding:40px; border-radius:24px; text-align:center; max-width:480px;">
@@ -637,9 +701,15 @@ class PressKitHandler(http.server.SimpleHTTPRequestHandler):
             </body>
             </html>
             """
+            body = html_content.encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
-              # POST /api/admin/managers/grant-free (Section B.3)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+
+        # POST /api/admin/managers/grant-free (Section B.3)
         if path == "/api/admin/managers/grant-free":
             admin = self.get_current_super_admin()
             if not admin:

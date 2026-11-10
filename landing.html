@@ -18,6 +18,7 @@
     }
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="facebook-domain-verification" content="awj7ogoxp4ckhki8wdnuxlfvhwe20k" />
   <link rel="icon" type="image/png" href="/assets/images/favicon.png">
   <title>PressKitLive — Sanatçı & Menajer Medya Portalı SaaS Platformu | DijitalGru™</title>
   <meta name="description" content="Sanatçılar, oyuncular ve menajerlik ajansları için dijital kartvizit, 300 DPI afiş deposu, şifreli klasör yönetimi ve canlı konser/program takibi altyapısı. DijitalGru™ yazılım teknolojisi.">
@@ -381,6 +382,7 @@
       }
     }
   </style>
+  <script src="/meta.js"></script>
 </head>
 <body class="landing-body">
 
@@ -427,7 +429,7 @@
       <a href="login.html" class="btn btn-spotify btn-large">
         <i data-lucide="log-in"></i> <span data-i18n="hero_cta_login">Ajans & Kullanıcı Girişi</span>
       </a>
-      <a href="mailto:info@presskitlive.com?subject=PressKitLive%20Teklif%20Talebi&body=Merhaba%2C%20PressKitLive%20hakk%C4%B1nda%20bilgi%20ve%20teklif%20almak%20istiyorum." class="btn btn-whatsapp btn-large" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: #fff;">
+      <a data-meta-event="contact-quote" href="mailto:info@presskitlive.com?subject=PressKitLive%20Teklif%20Talebi&body=Merhaba%2C%20PressKitLive%20hakk%C4%B1nda%20bilgi%20ve%20teklif%20almak%20istiyorum." class="btn btn-whatsapp btn-large" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: #fff;">
         <i data-lucide="mail"></i> <span data-i18n="hero_cta_whatsapp">E-Posta İle Teklif Al</span>
       </a>
     </div>
@@ -694,7 +696,7 @@
       </div>
 
       <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; flex-shrink:0;">
-        <a href="mailto:info@presskitlive.com?subject=PressKitLive%20Kurumsal%20Teklif%20Talebi&body=Merhaba%2C%20ajans%C4%B1m%C4%B1z%20i%C3%A7in%20%C3%B6zel%20presskit%20altyap%C4%B1s%C4%B1%20ve%20teklif%20almak%20istiyoruz..." class="btn btn-spotify btn-large" style="white-space:nowrap; font-weight:800;">
+        <a data-meta-event="contact-quote" href="mailto:info@presskitlive.com?subject=PressKitLive%20Kurumsal%20Teklif%20Talebi&body=Merhaba%2C%20ajans%C4%B1m%C4%B1z%20i%C3%A7in%20%C3%B6zel%20presskit%20altyap%C4%B1s%C4%B1%20ve%20teklif%20almak%20istiyoruz..." class="btn btn-spotify btn-large" style="white-space:nowrap; font-weight:800;">
           <i data-lucide="mail"></i> <span data-i18n="enterprise_btn_email">Markanıza Özel Teklif Alın</span>
         </a>
         <a href="mailto:info@presskitlive.com?subject=PressKitLive%20Bilgi%20ve%20İletişim&body=Merhaba%2C%20bilgi%20almak%20istiyorum." class="btn btn-whatsapp btn-large" style="white-space:nowrap; font-weight:800; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: #fff;">
@@ -907,7 +909,13 @@
   <script>
     if (window.lucide) lucide.createIcons();
 
+    // KDV dahil paket tutarları (Meta InitiateCheckout)
+    const META_PLAN_VALUES = { bireysel: 1080, starter: 2280, pro: 5880, enterprise: 11880 };
+
     async function openIyzicoModal(planId, planName, planPrice) {
+      if (window.PKLMeta && META_PLAN_VALUES[planId]) {
+        PKLMeta.track('InitiateCheckout', { value: META_PLAN_VALUES[planId], currency: 'TRY', content_name: planName });
+      }
       const modal = document.getElementById('iyzicoModal');
       if (!modal) return;
 
@@ -959,13 +967,13 @@
         const res = await fetch('/api/subscribe', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
+          body: JSON.stringify(Object.assign({
             planId: planId,
             name: name,
             email: email,
             phone: phone,
             identityNumber: tckn
-          })
+          }, window.PKLMeta ? PKLMeta.clientContext() : {}))
         });
 
         const data = await res.json();
@@ -1045,7 +1053,7 @@
           const res = await fetch('/api/signup-trial', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
+            body: JSON.stringify(Object.assign({
               name: name,
               agencyName: agencyName,
               email: email,
@@ -1053,11 +1061,18 @@
               password: password,
               accountType: 'agency',
               isTrial: true
-            })
+            }, window.PKLMeta ? PKLMeta.clientContext() : {}))
           });
           const data = await res.json();
           if (data.status === 'success') {
-            window.location.href = data.redirectUrl || '/agency_dashboard.html';
+            // Meta: tarayıcı olayları — CAPI ile aynı event_id (yeni kullanıcı id'si)
+            let delay = 0;
+            if (window.PKLMeta && data.user && data.user.id) {
+              PKLMeta.track('CompleteRegistration', { content_name: 'PressKitLive Deneme' }, data.user.id);
+              PKLMeta.track('StartTrial', { value: 0, currency: 'TRY' }, data.user.id);
+              if (PKLMeta.hasConsent()) delay = 500; // yönlendirmeden önce piksel isteği çıksın
+            }
+            setTimeout(() => { window.location.href = data.redirectUrl || '/agency_dashboard.html'; }, delay);
           } else {
             errBox.innerText = data.message || "Deneme hesabı oluşturulamadı.";
             errBox.style.display = 'block';

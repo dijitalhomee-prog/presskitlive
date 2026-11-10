@@ -563,6 +563,7 @@ function renderManagerInfo() {
 
   const updateWaBtn = (btnEl) => {
     if (!btnEl) return;
+    btnEl.setAttribute('data-meta-event', 'contact-whatsapp');
     const waRaw = mgr.whatsappRaw || mgr.phoneRaw;
     if (waRaw) {
       btnEl.style.display = 'inline-flex';
