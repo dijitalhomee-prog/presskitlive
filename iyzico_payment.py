@@ -1,6 +1,6 @@
 """
 PressKitLive — iyzico Ödeme & Abonelik Altyapısı
-DijitalGru™ SaaS Platformu iyzico Entegrasyon Modülü
+Nocte SaaS Platformu iyzico Entegrasyon Modülü
 """
 
 import os
@@ -87,7 +87,7 @@ def create_iyzico_checkout_form(plan_id, user_email, user_phone, user_name, iden
     
     name_parts = user_name.split()
     first_name = name_parts[0] if name_parts else "Müşteri"
-    last_name = " ".join(name_parts[1:]) if len(name_parts) > 1 else "DijitalGru"
+    last_name = " ".join(name_parts[1:]) if len(name_parts) > 1 else "Nocte"
 
     payload = {
         "locale": "tr",
@@ -177,7 +177,7 @@ def create_subscription_checkout(plan_id, customer_email, customer_phone, custom
 
     name_parts = customer_name.split()
     first_name = name_parts[0] if name_parts else "Kullanıcı"
-    last_name = " ".join(name_parts[1:]) if len(name_parts) > 1 else "DijitalGru"
+    last_name = " ".join(name_parts[1:]) if len(name_parts) > 1 else "Nocte"
 
     payload = {
         "locale": "tr",
@@ -307,6 +307,6 @@ def cancel_subscription(subscription_reference_code):
 
 if __name__ == "__main__":
     print("🚀 iyzico Canlı Ödeme Modülü Hazır.")
-    res = create_iyzico_checkout_form("pro", "dijitalgru@gmail.com", "+905376274415", "Furkan Egemen Güneş", "43306654001")
+    res = create_iyzico_checkout_form("pro", "hello@nocte.tr", "+905376274415", "Furkan Egemen Güneş", "43306654001")
     print("Live iyzico Form Token:", res.get("token"))
     print("Status:", res.get("status"))
