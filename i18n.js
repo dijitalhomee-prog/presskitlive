@@ -1,6 +1,6 @@
 // ==========================================================================
 // PressKitLive — Multi-Language (TR / EN) Internationalization Engine
-// Developed by Nocte (https://nocte.tr)
+// Developed by Nocte (https://www.nocte.tr)
 // ==========================================================================
 
 const i18nTranslations = {
@@ -99,7 +99,7 @@ const i18nTranslations = {
     security_desc: "Abonelik ödemeleriniz iyzico ve 256-bit SSL güvenlik sertifikası güvencesiyle 3D Secure onaylı olarak gerçekleştirilmektedir.",
 
     // Footer Section
-    footer_desc: "PressKitLive bir <a href=\"https://nocte.tr\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--primary); font-weight:700;\">Nocte</a> ürünüdür.",
+    footer_desc: "PressKitLive bir <a href=\"https://www.nocte.tr\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--primary); font-weight:700;\">Nocte</a> ürünüdür.",
     footer_presskit_desc: "Sanatçılar, oyuncular ve ajanslar için dijital kartvizit, 300 DPI medya deposu, şifreli klasör ve canlı program takibi altyapısı.",
     footer_official_links: "RESMİ BAĞLANTILAR",
     footer_contact_support: "İLETİŞİM & DESTEK",
@@ -325,7 +325,7 @@ const i18nTranslations = {
     security_desc: "Subscription payments are processed with 3D Secure 256-bit SSL encryption via iyzico.",
 
     // Footer Section
-    footer_desc: "PressKitLive is a product by <a href=\"https://nocte.tr\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--primary); font-weight:700;\">Nocte</a>.",
+    footer_desc: "PressKitLive is a product by <a href=\"https://www.nocte.tr\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--primary); font-weight:700;\">Nocte</a>.",
     footer_presskit_desc: "Digital business card, 300 DPI media storage, encrypted folders, and live schedule infrastructure for artists, actors, and agencies.",
     footer_official_links: "OFFICIAL LINKS",
     footer_contact_support: "CONTACT & SUPPORT",

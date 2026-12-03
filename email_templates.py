@@ -56,7 +56,7 @@ def _base_email_wrapper(title, content_html):
     </div>
     <div class="email-footer">
       <p>© 2026 Nocte — PressKitLive Sanatçı &amp; Menajer Portalı. Tüm Hakları Saklıdır.</p>
-      <p>PressKitLive · <a href="https://nocte.tr" target="_blank">Nocte</a></p>
+      <p>PressKitLive · <a href="https://www.nocte.tr" target="_blank">Nocte</a></p>
     </div>
   </div>
 </body>
