@@ -1,7 +1,7 @@
 // ==========================================================================
 // PressKitLive — Core Application Logic
 // Phase 1: Multi-Manager Architecture (SQLite REST API Integration)
-// Developed by DijitalGru™ (https://dijitalgru.com/)
+// Developed by Nocte (https://nocte.tr)
 // ==========================================================================
 
 let state = {

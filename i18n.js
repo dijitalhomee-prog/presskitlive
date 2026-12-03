@@ -1,6 +1,6 @@
 // ==========================================================================
 // PressKitLive — Multi-Language (TR / EN) Internationalization Engine
-// Developed by DijitalGru™ (https://dijitalgru.com/)
+// Developed by Nocte (https://nocte.tr)
 // ==========================================================================
 
 const i18nTranslations = {
@@ -12,7 +12,7 @@ const i18nTranslations = {
     nav_dashboard: "Yönetici Paneli",
     nav_back_to_artists: "← Tüm Sanatçılara Dön",
     nav_get_started: "Hemen Başla",
-    nav_software_by: "DijitalGru™ Yazılımı",
+    nav_software_by: "Nocte Digital",
     nav_manager_panel: "Menajer Yönetim Paneli",
 
     // Dashboard & Sidebar UI
@@ -99,12 +99,12 @@ const i18nTranslations = {
     security_desc: "Abonelik ödemeleriniz iyzico ve 256-bit SSL güvenlik sertifikası güvencesiyle 3D Secure onaylı olarak gerçekleştirilmektedir.",
 
     // Footer Section
-    footer_desc: "PressKitLive — Sanatçılar ve ajanslar için dijital kartvizit, 300 DPI medya deposu ve canlı program takibi altyapısı. DijitalGru™ yazılım teknolojisi.",
+    footer_desc: "PressKitLive bir <a href=\"https://nocte.tr\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--primary); font-weight:700;\">Nocte</a> ürünüdür.",
     footer_presskit_desc: "Sanatçılar, oyuncular ve ajanslar için dijital kartvizit, 300 DPI medya deposu, şifreli klasör ve canlı program takibi altyapısı.",
     footer_official_links: "RESMİ BAĞLANTILAR",
     footer_contact_support: "İLETİŞİM & DESTEK",
-    footer_rights: "© 2026 PressKitLive. Tüm Hakları Saklıdır.",
-    footer_powered_by: "Bir DijitalGru™ Yazılım Teknolojisi",
+    footer_rights: "© 2026 Nocte. Tüm Hakları Saklıdır.",
+    footer_powered_by: "PressKitLive bir Nocte ürünüdür",
     footer_about: "Hakkımızda",
     footer_privacy: "Gizlilik Politikası",
     footer_terms: "Mesafeli Satış Sözleşmesi",
@@ -238,7 +238,7 @@ const i18nTranslations = {
     nav_dashboard: "Agency Dashboard",
     nav_back_to_artists: "← All Artists",
     nav_get_started: "Get Started",
-    nav_software_by: "Powered by DijitalGru™",
+    nav_software_by: "Nocte Digital",
     nav_manager_panel: "Manager Control Panel",
 
     // Dashboard & Sidebar UI
@@ -325,12 +325,12 @@ const i18nTranslations = {
     security_desc: "Subscription payments are processed with 3D Secure 256-bit SSL encryption via iyzico.",
 
     // Footer Section
-    footer_desc: "PressKitLive — Digital business card, 300 DPI media storage, and schedule tracking infrastructure for artists and managers. Software by DijitalGru™.",
+    footer_desc: "PressKitLive is a product by <a href=\"https://nocte.tr\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--primary); font-weight:700;\">Nocte</a>.",
     footer_presskit_desc: "Digital business card, 300 DPI media storage, encrypted folders, and live schedule infrastructure for artists, actors, and agencies.",
     footer_official_links: "OFFICIAL LINKS",
     footer_contact_support: "CONTACT & SUPPORT",
-    footer_rights: "© 2026 PressKitLive. All Rights Reserved.",
-    footer_powered_by: "A DijitalGru™ Software Technology",
+    footer_rights: "© 2026 Nocte. All Rights Reserved.",
+    footer_powered_by: "PressKitLive is a product by Nocte",
     footer_about: "About Us",
     footer_privacy: "Privacy Policy",
     footer_terms: "Terms of Service",

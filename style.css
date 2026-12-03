@@ -1,6 +1,6 @@
 /* ==========================================================================
    PressKitLive — Core Design System & Styling
-   Created by DijitalGru™ (https://dijitalgru.com/)
+   Created by Nocte (https://nocte.tr)
    ========================================================================== */
 
 :root {
@@ -125,8 +125,8 @@ a {
   display: block;
 }
 
-/* DijitalGru Badges & Links */
-.dijitalgru-sidebar-badge {
+/* Nocte Badges & Links */
+.nocte-sidebar-badge {
   background: linear-gradient(135deg, rgba(29, 185, 84, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
   border: 1px solid rgba(29, 185, 84, 0.3);
   padding: 10px 14px;
@@ -142,7 +142,7 @@ a {
   cursor: pointer;
   transition: all 0.2s ease;
 }
-.dijitalgru-sidebar-badge:hover {
+.nocte-sidebar-badge:hover {
   background: linear-gradient(135deg, rgba(29, 185, 84, 0.2) 0%, rgba(59, 130, 246, 0.2) 100%);
   border-color: var(--primary);
   transform: translateY(-1px);
@@ -247,8 +247,8 @@ a {
   gap: 16px;
 }
 
-/* CLICKABLE TOPBAR DIJITALGRU PILL */
-.dijitalgru-top-pill {
+/* CLICKABLE TOPBAR NOCTE PILL */
+.nocte-top-pill {
   background: var(--bg-surface);
   border: 1px solid var(--border-glass);
   padding: 6px 14px;
@@ -262,13 +262,13 @@ a {
   cursor: pointer;
   transition: all 0.2s ease;
 }
-.dijitalgru-top-pill:hover {
+.nocte-top-pill:hover {
   border-color: var(--primary);
   color: #fff;
   background: rgba(29, 185, 84, 0.15);
   transform: translateY(-1px);
 }
-.dijitalgru-top-pill img {
+.nocte-top-pill img {
   height: 16px;
   width: auto;
 }
@@ -1002,7 +1002,7 @@ a {
   width: 18px;
 }
 
-/* Premium DijitalGru Footer Component */
+/* Premium Nocte Footer Component */
 .app-footer-premium {
   background-color: #000;
   border-top: 1px solid var(--border-subtle);

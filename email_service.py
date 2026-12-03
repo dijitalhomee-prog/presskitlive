@@ -9,7 +9,7 @@ import urllib.request
 import urllib.error
 
 RESEND_API_KEY = os.getenv("RESEND_API_KEY")
-FROM_EMAIL = "PressKitLive <bildirim@presskitlive.com>"
+FROM_EMAIL = "PressKitLive · Nocte <bildirim@presskitlive.com>"
 
 def send_email(to_email, subject, html_body):
     """
